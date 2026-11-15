@@ -21,7 +21,6 @@
 #include <linux/jiffies.h>
 #include <linux/mfd/core.h>
 #include <linux/mfd/max77759.h>
-#include <linux/mod_devicetable.h>
 #include <linux/module.h>
 #include <linux/mutex.h>
 #include <linux/of.h>
@@ -650,7 +649,7 @@ static int max77759_probe(struct i2c_client *client)
 	unsigned int pmic_id;
 	int ret;
 
-	max77759 = devm_kzalloc(&client->dev, sizeof(*max77759), GFP_KERNEL);
+	max77759 = devm_kzalloc_obj(&client->dev, *max77759);
 	if (!max77759)
 		return -ENOMEM;
 

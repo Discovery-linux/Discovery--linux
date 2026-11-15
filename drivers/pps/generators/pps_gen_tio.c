@@ -12,7 +12,6 @@
 #include <linux/device.h>
 #include <linux/hrtimer.h>
 #include <linux/io-64-nonatomic-hi-lo.h>
-#include <linux/mod_devicetable.h>
 #include <linux/module.h>
 #include <linux/platform_device.h>
 #include <linux/pps_gen_kernel.h>
@@ -204,7 +203,7 @@ static int pps_gen_tio_probe(struct platform_device *pdev)
 		return -ENODEV;
 	}
 
-	tio = devm_kzalloc(dev, sizeof(*tio), GFP_KERNEL);
+	tio = devm_kzalloc_obj(dev, *tio);
 	if (!tio)
 		return -ENOMEM;
 

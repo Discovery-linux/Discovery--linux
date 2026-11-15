@@ -6,7 +6,6 @@
 #include <linux/io.h>
 #include <linux/iommu.h>
 #include <linux/module.h>
-#include <linux/mod_devicetable.h>
 #include <linux/of.h>
 #include <linux/of_platform.h>
 #include <linux/platform_device.h>
@@ -55,8 +54,8 @@ static int tegra186_mc_probe(struct tegra_mc *mc)
 		return PTR_ERR(mc->bcast_ch_regs);
 	}
 
-	mc->ch_regs = devm_kcalloc(mc->dev, mc->soc->num_channels, sizeof(*mc->ch_regs),
-				   GFP_KERNEL);
+	mc->ch_regs = devm_kzalloc_objs(mc->dev, *mc->ch_regs,
+					mc->soc->num_channels);
 	if (!mc->ch_regs)
 		return -ENOMEM;
 

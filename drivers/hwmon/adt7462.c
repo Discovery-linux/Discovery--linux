@@ -12,7 +12,6 @@
 #include <linux/hwmon.h>
 #include <linux/hwmon-sysfs.h>
 #include <linux/err.h>
-#include <linux/mod_devicetable.h>
 #include <linux/mutex.h>
 #include <linux/log2.h>
 #include <linux/slab.h>
@@ -1794,7 +1793,7 @@ static int adt7462_probe(struct i2c_client *client)
 	struct adt7462_data *data;
 	struct device *hwmon_dev;
 
-	data = devm_kzalloc(dev, sizeof(struct adt7462_data), GFP_KERNEL);
+	data = devm_kzalloc_obj(dev, struct adt7462_data);
 	if (!data)
 		return -ENOMEM;
 

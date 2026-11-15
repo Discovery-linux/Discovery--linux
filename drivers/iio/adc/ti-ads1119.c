@@ -459,7 +459,11 @@ static int ads1119_triggered_buffer_preenable(struct iio_dev *indio_dev)
 	if (ret)
 		return ret;
 
-	return i2c_smbus_write_byte(st->client, ADS1119_CMD_START_SYNC);
+	ret = i2c_smbus_write_byte(st->client, ADS1119_CMD_START_SYNC);
+	if (ret)
+		pm_runtime_put_autosuspend(dev);
+
+	return ret;
 }
 
 static int ads1119_triggered_buffer_postdisable(struct iio_dev *indio_dev)
@@ -611,15 +615,14 @@ static int ads1119_alloc_and_config_channels(struct iio_dev *indio_dev)
 				     st->num_channels_cfg,
 				     ADS1119_MAX_CHANNELS);
 
-	st->channels_cfg = devm_kcalloc(dev, st->num_channels_cfg,
-					sizeof(*st->channels_cfg), GFP_KERNEL);
+	st->channels_cfg = devm_kzalloc_objs(dev, *st->channels_cfg,
+					     st->num_channels_cfg);
 	if (!st->channels_cfg)
 		return -ENOMEM;
 
 	/* Allocate one more iio channel for the timestamp */
 	num_channels = st->num_channels_cfg + 1;
-	iio_channels = devm_kcalloc(dev, num_channels, sizeof(*iio_channels),
-				    GFP_KERNEL);
+	iio_channels = devm_kzalloc_objs(dev, *iio_channels, num_channels);
 	if (!iio_channels)
 		return -ENOMEM;
 

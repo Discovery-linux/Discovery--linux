@@ -9,7 +9,6 @@
 #include <linux/container_of.h>
 #include <linux/dev_printk.h>
 #include <linux/jiffies.h>
-#include <linux/mod_devicetable.h>
 #include <linux/module.h>
 #include <linux/of.h>
 #include <linux/platform_data/cros_ec_commands.h>
@@ -264,7 +263,7 @@ static int cros_ucsi_probe(struct platform_device *pdev)
 	struct cros_ucsi_data *udata;
 	int ret;
 
-	udata = devm_kzalloc(dev, sizeof(*udata), GFP_KERNEL);
+	udata = devm_kzalloc_obj(dev, *udata);
 	if (!udata)
 		return -ENOMEM;
 

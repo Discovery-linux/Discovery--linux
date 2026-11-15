@@ -2,7 +2,6 @@
 /* MCP23S08 I2C GPIO driver */
 
 #include <linux/i2c.h>
-#include <linux/mod_devicetable.h>
 #include <linux/module.h>
 #include <linux/regmap.h>
 
@@ -15,7 +14,7 @@ static int mcp230xx_probe(struct i2c_client *client)
 	struct mcp23s08 *mcp;
 	int ret;
 
-	mcp = devm_kzalloc(dev, sizeof(*mcp), GFP_KERNEL);
+	mcp = devm_kzalloc_obj(dev, *mcp);
 	if (!mcp)
 		return -ENOMEM;
 

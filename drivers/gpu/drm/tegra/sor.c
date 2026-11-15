@@ -604,7 +604,7 @@ static struct clk *tegra_clk_sor_pad_register(struct tegra_sor *sor,
 	struct clk_init_data init;
 	struct clk *clk;
 
-	pad = devm_kzalloc(sor->dev, sizeof(*pad), GFP_KERNEL);
+	pad = devm_kzalloc_obj(sor->dev, *pad);
 	if (!pad)
 		return ERR_PTR(-ENOMEM);
 
@@ -3747,7 +3747,7 @@ static int tegra_sor_probe(struct platform_device *pdev)
 	struct tegra_sor *sor;
 	int err;
 
-	sor = devm_kzalloc(&pdev->dev, sizeof(*sor), GFP_KERNEL);
+	sor = devm_kzalloc_obj(&pdev->dev, *sor);
 	if (!sor)
 		return -ENOMEM;
 
@@ -3764,10 +3764,8 @@ static int tegra_sor_probe(struct platform_device *pdev)
 	sor->num_settings = sor->soc->num_settings;
 
 	sor->pmc = devm_tegra_pmc_get(&pdev->dev);
-	if (IS_ERR(sor->pmc)) {
-		err = PTR_ERR(sor->pmc);
-		goto put_aux;
-	}
+	if (IS_ERR(sor->pmc))
+		return PTR_ERR(sor->pmc);
 
 	np = of_parse_phandle(pdev->dev.of_node, "nvidia,dpaux", 0);
 	if (np) {

@@ -19,7 +19,6 @@
 #include <linux/err.h>
 #include <linux/jiffies.h>
 #include <linux/of.h>
-#include <linux/mod_devicetable.h>
 #include <linux/property.h>
 #include <linux/util_macros.h>
 
@@ -1818,7 +1817,7 @@ static int adt7475_probe(struct i2c_client *client)
 	int i, ret = 0, revision, group_num = 0;
 	u8 config3;
 
-	data = devm_kzalloc(&client->dev, sizeof(*data), GFP_KERNEL);
+	data = devm_kzalloc_obj(&client->dev, *data);
 	if (data == NULL)
 		return -ENOMEM;
 

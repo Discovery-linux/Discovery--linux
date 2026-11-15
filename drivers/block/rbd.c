@@ -1043,9 +1043,7 @@ static int rbd_header_from_disk(struct rbd_image_header *header,
 			goto out_err;
 
 		/* ...as well as the array of their sizes. */
-		snap_sizes = kmalloc_array(snap_count,
-					   sizeof(*header->snap_sizes),
-					   GFP_KERNEL);
+		snap_sizes = kmalloc_objs(*header->snap_sizes, snap_count);
 		if (!snap_sizes)
 			goto out_err;
 
@@ -1950,8 +1948,13 @@ static int rbd_object_map_update_finish(struct rbd_obj_request *obj_req,
 	bool has_current_state;
 	void *p;
 
-	if (osd_req->r_result)
+	if (osd_req->r_result < 0)
 		return osd_req->r_result;
+
+	/*
+	 * Writes aren't allowed to return a data payload.
+	 */
+	WARN_ON_ONCE(osd_req->r_result > 0);
 
 	/*
 	 * Nothing to do for a snapshot object map.

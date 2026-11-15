@@ -14,7 +14,6 @@
 #include <linux/mfd/samsung/rtc.h>
 #include <linux/mfd/samsung/s2mpg10.h>
 #include <linux/mfd/samsung/s2mpg11.h>
-#include <linux/mod_devicetable.h>
 #include <linux/module.h>
 #include <linux/of.h>
 #include <linux/platform_device.h>
@@ -452,7 +451,7 @@ static struct regmap *sec_pmic_acpm_regmap_init(struct device *dev,
 	struct sec_pmic_acpm_bus_context *ctx;
 	struct regmap *regmap;
 
-	ctx = devm_kzalloc(dev, sizeof(*ctx), GFP_KERNEL);
+	ctx = devm_kzalloc_obj(dev, *ctx);
 	if (!ctx)
 		return ERR_PTR(-ENOMEM);
 
@@ -496,7 +495,7 @@ static int sec_pmic_acpm_probe(struct platform_device *pdev)
 	if (irq < 0)
 		return irq;
 
-	shared_ctx = devm_kzalloc(dev, sizeof(*shared_ctx), GFP_KERNEL);
+	shared_ctx = devm_kzalloc_obj(dev, *shared_ctx);
 	if (!shared_ctx)
 		return -ENOMEM;
 

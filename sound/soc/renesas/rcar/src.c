@@ -736,13 +736,13 @@ int rsnd_src_probe(struct rsnd_priv *priv)
 		goto rsnd_src_probe_done;
 	}
 
-	src_ctrl = devm_kzalloc(dev, sizeof(*src_ctrl), GFP_KERNEL);
+	src_ctrl = devm_kzalloc_obj(dev, *src_ctrl);
 	if (!src_ctrl) {
 		ret = -ENOMEM;
 		goto rsnd_src_probe_done;
 	}
 
-	src	= devm_kcalloc(dev, nr, sizeof(*src), GFP_KERNEL);
+	src	= devm_kzalloc_objs(dev, *src, nr);
 	if (!src) {
 		ret = -ENOMEM;
 		goto rsnd_src_probe_done;
@@ -850,6 +850,7 @@ void rsnd_src_suspend(struct rsnd_priv *priv)
 
 	clk_disable_unprepare(src_ctrl->scu_x2);
 	clk_disable_unprepare(src_ctrl->scu);
+	clk_disable_unprepare(src_ctrl->scu_supply);
 }
 
 void rsnd_src_resume(struct rsnd_priv *priv)
@@ -861,6 +862,7 @@ void rsnd_src_resume(struct rsnd_priv *priv)
 	if (!src_ctrl)
 		return;
 
+	clk_prepare_enable(src_ctrl->scu_supply);
 	clk_prepare_enable(src_ctrl->scu);
 	clk_prepare_enable(src_ctrl->scu_x2);
 
